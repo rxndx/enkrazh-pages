@@ -4,4 +4,4 @@
 :HL["/enkrazh-pages/_next/static/chunks/0w9ja1r-hctr3.css","style"]
 :HL["/enkrazh-pages/_next/static/media/PathToNowhere_NameplateFontV2-s.p.32ocolzihgofl.otf","font",{"crossOrigin":"","type":"font/otf"}]
 :HL["/enkrazh-pages/_next/static/media/PathToNowhere_Rune-s.p.2s60g-hiffq-5.otf","font",{"crossOrigin":"","type":"font/otf"}]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"npc","param":null,"prefetchHints":0,"slots":{"children":{"name":"slug","param":{"type":"d","key":"balthasar-kruger","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"gYIQwBQmulKTCX3Pv-rdR"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"npc","param":null,"prefetchHints":0,"slots":{"children":{"name":"slug","param":{"type":"d","key":"balthasar-kruger","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"fDpe_UI7HbPOPBm4-EbIQ"}
