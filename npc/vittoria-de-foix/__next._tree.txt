@@ -1,7 +1,7 @@
 :HL["/enkrazh-pages/_next/static/chunks/1fry7fxs1u386.css","style"]
-:HL["/enkrazh-pages/_next/static/chunks/3w4mhodplat94.css","style"]
+:HL["/enkrazh-pages/_next/static/chunks/0xcfou93qyu4w.css","style"]
 :HL["/enkrazh-pages/_next/static/chunks/37ubo34u_5kji.css","style"]
 :HL["/enkrazh-pages/_next/static/chunks/0w9ja1r-hctr3.css","style"]
 :HL["/enkrazh-pages/_next/static/media/PathToNowhere_NameplateFontV2-s.p.32ocolzihgofl.otf","font",{"crossOrigin":"","type":"font/otf"}]
 :HL["/enkrazh-pages/_next/static/media/PathToNowhere_Rune-s.p.2s60g-hiffq-5.otf","font",{"crossOrigin":"","type":"font/otf"}]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"npc","param":null,"prefetchHints":0,"slots":{"children":{"name":"slug","param":{"type":"d","key":"vittoria-de-foix","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"kyfMKnyrdMTUUH2urOV3m"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"npc","param":null,"prefetchHints":0,"slots":{"children":{"name":"slug","param":{"type":"d","key":"vittoria-de-foix","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"BO6hkP6nyAIxM5mey4I2X"}

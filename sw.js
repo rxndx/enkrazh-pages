@@ -5,6 +5,10 @@ const LIMITS = { [AUDIO]: 80, [STATIC]: 400, [IMAGES]: 2000 }; // файлов �
 const IMAGE_TTL = 7 * 24 * 60 * 60 * 1000; // раз в неделю картинка проверяется заново
 const downloads = new Map(); // чтобы один трек не качался дважды одновременно
 
+// чужие сайты, картинки с которых тоже кладём в кэш
+const IMAGE_HOSTS = /(^|\.)(googleusercontent\.com|drive\.google\.com)$/;
+let imageSaves = 0;
+
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => {
     event.waitUntil((async () => {
@@ -18,21 +22,31 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
     const { request } = event;
     const url = new URL(request.url);
-    if (request.method !== "GET" || url.origin !== self.location.origin) return;
+    if (request.method !== "GET") return;
+
+    const own = url.origin === self.location.origin;
+    const isImage = request.destination === "image" || /\.(webp|avif|png|jpe?g|gif|svg)$/i.test(url.pathname);
+
+    if (!own) {
+        if (isImage && IMAGE_HOSTS.test(url.hostname)) event.respondWith(image(event, false));
+        return;
+    }
 
     if (/\.(mp3|m4a|ogg|opus|wav)$/i.test(url.pathname)) {
         event.respondWith(audio(event).catch(() => fetch(request)));
     } else if (url.pathname.includes("/_next/static/")) {
         event.respondWith(cached(event, STATIC, Infinity));
-    } else if (/\.(webp|avif|png|jpe?g|gif|svg)$/i.test(url.pathname)) {
-        event.respondWith(cached(event, IMAGES, IMAGE_TTL));
+    } else if (isImage) {
+        event.respondWith(image(event, true));
     }
 });
 
 async function save(name, url, response) {
     const cache = await caches.open(name);
-    await cache.delete(url, { ignoreSearch: true, ignoreVary: true });
+    const ignoreSearch = new URL(url).origin === self.location.origin;
+    await cache.delete(url, { ignoreSearch, ignoreVary: true });
     await cache.put(url, response);
+    if (name === IMAGES && ++imageSaves % 25 !== 1) return;
     const keys = await cache.keys();
     await Promise.all(keys.slice(0, Math.max(0, keys.length - LIMITS[name])).map((k) => cache.delete(k)));
 }
@@ -51,6 +65,32 @@ async function cached(event, name, ttl) {
         if (hit) return hit;
         throw error;
     }
+}
+
+// картинка из кэша отдаётся сразу, а устаревшая обновляется в фоне
+async function image(event, own) {
+    const { url } = event.request;
+    const hit = await find(IMAGES, url);
+    if (!hit) return download(event, own).catch(() => fetch(event.request));
+
+    const savedAt = Number(hit.headers.get("x-saved-at")) || Date.parse(hit.headers.get("date") || 0);
+    if (Date.now() - savedAt >= IMAGE_TTL) event.waitUntil(download(event, own).catch(() => {}));
+    return hit;
+}
+
+async function download(event, own) {
+    const { url } = event.request;
+    // чужие картинки просим через CORS: «непрозрачные» ответы браузер считает
+    // за несколько мегабайт каждый, и место в кэше быстро кончается
+    const options = own ? { cache: "no-cache" } : { cache: "no-cache", mode: "cors", credentials: "omit", referrerPolicy: "no-referrer" };
+    const response = await fetch(url, options);
+    if (response.status === 200) {
+        const copy = response.clone();
+        const headers = new Headers(copy.headers);
+        headers.set("x-saved-at", String(Date.now()));
+        event.waitUntil(save(IMAGES, url, new Response(copy.body, { headers })).catch(() => {}));
+    }
+    return response;
 }
 
 async function audio(event) {
